@@ -1,0 +1,8 @@
+
+let custom=NoorStore.get('noor_custom_dhikr',[{text:'سبحان الله',count:0},{text:'الحمد لله',count:0},{text:'الله أكبر',count:0},{text:'أستغفر الله',count:0}]); let cur=0;
+function renderTasbeeh(){let box=document.getElementById('tasbeehList'); if(!box) return; box.innerHTML=custom.map((d,i)=>`<div class="card row space"><span><b>${d.text}</b><br><small class="muted">العدد: ${d.count}</small></span><button class="btn2" onclick="selectDhikr(${i})">اختيار</button></div>`).join(''); document.getElementById('currentDhikr').textContent=custom[cur]?.text||''; document.getElementById('tasbeehCount').textContent=custom[cur]?.count||0; let total=custom.reduce((a,b)=>a+b.count,0); document.getElementById('totalTasbeeh').textContent='الإجمالي: '+total; let st=NoorStore.get('noor_stats',{tasbeeh:0,adhkar:0,quranPages:0}); st.tasbeeh=total; NoorStore.set('noor_stats',st);}
+function selectDhikr(i){cur=i; renderTasbeeh()}
+function tapTasbeeh(){custom[cur].count++; NoorStore.set('noor_custom_dhikr',custom); renderTasbeeh()}
+function resetTasbeeh(){if(confirm('تصفير عداد الذكر الحالي؟')){custom[cur].count=0; NoorStore.set('noor_custom_dhikr',custom); renderTasbeeh()}}
+function addDhikr(){let v=document.getElementById('newDhikr').value.trim(); if(!v) return; custom.push({text:v,count:0}); NoorStore.set('noor_custom_dhikr',custom); document.getElementById('newDhikr').value=''; renderTasbeeh()}
+document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('tasbeehList')) renderTasbeeh(); document.getElementById('tapBtn')?.addEventListener('click',tapTasbeeh); document.getElementById('resetBtn')?.addEventListener('click',resetTasbeeh); document.getElementById('addDhikrBtn')?.addEventListener('click',addDhikr);});
